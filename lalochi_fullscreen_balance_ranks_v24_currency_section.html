@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لالوچی</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Cpath d=%22M13 8h12v36h27v12H13z%22 fill=%22%23e04b5a%22/%3E%3C/svg%3E">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+:root{--bg:#080f18;--panel:#101c29;--panel2:#142535;--line:#21465a;--teal:#25d6c2;--teal2:#0e988f;--txt:#e9f5f5;--muted:#91aeb8;--gold:#e8c66a}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% -20%,#173a48 0,transparent 48%),var(--bg);color:var(--txt);font-family:Vazirmatn,Tahoma,sans-serif}
+button,input{font:inherit}button{color:inherit;cursor:pointer}
+.top{height:76px;display:flex;align-items:center;justify-content:space-between;padding:12px 4%;border-bottom:1px solid var(--line);background:#0b1621ed;position:sticky;top:0;z-index:10;backdrop-filter:blur(14px)}
+.logo{font-size:clamp(22px,4vw,32px);font-weight:800;letter-spacing:-1px;color:var(--teal);text-shadow:0 0 22px #19b9ad55}
+.pill,.menuBtn{border:1px solid #286174;background:#112736;border-radius:14px;padding:9px 14px}
+.pill{font-size:14px}.menuBtn{font-size:23px;line-height:1;padding:8px 13px}
+.balance{display:inline-flex;align-items:center;gap:7px;color:var(--gold);font-weight:700;margin-right:8px;white-space:nowrap}
+.drop{display:none;position:absolute;top:68px;left:4%;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;min-width:190px;box-shadow:0 14px 35px #0008}.drop.open{display:block}
+.menuItems{position:fixed;top:68px;right:4%;z-index:20;width:min(300px,92%);background:#0f1d2a;border:1px solid #285366;border-radius:17px;display:none;box-shadow:0 18px 45px #000a;padding:8px;max-height:calc(100dvh - 90px);overflow:auto}
+.menuItems.open{display:block}
+.menuItems button{display:flex;align-items:center;gap:11px;width:100%;text-align:right;padding:13px 12px;border:0;border-bottom:1px solid #203746;background:none;border-radius:9px}
+.menuItems button:last-child{border-bottom:0}.menuItems button:not(:disabled):hover{background:#173344}
+.menuItems button:disabled{opacity:.38;cursor:not-allowed}
+.menuItems .menuNote{font-size:11px;color:var(--muted);margin:7px 10px 3px}
+.hero{min-height:260px;display:grid;place-items:center;text-align:center;padding:30px 18px;background:radial-gradient(ellipse at 50% 45%,#155565 0,#102d3b 35%,#0a1722 76%);border-bottom:1px solid #245466}
+.hero h1{font-size:clamp(38px,7vw,66px);margin:0;color:#eaffff;text-shadow:0 4px 26px #18cbbb66}
+.hero p{color:#a9d4d8;font-size:16px;margin:10px 0 0}
+.wrap{max-width:1080px;margin:auto;padding:24px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.card{border:1px solid #24485a;border-radius:17px;background:linear-gradient(145deg,#142736,#0d1924);padding:18px;min-height:145px;box-shadow:0 8px 24px #0002}
+.card h2{font-size:18px;margin:0 0 13px;color:#c8f6f1}
+.empty{border-radius:11px;background:#0b1721;border:1px solid #1e3a4a;min-height:72px;display:grid;place-items:center;color:#77949e;font-size:14px}
+.wide{grid-column:span 2}
+.banner{margin-top:18px;border-radius:17px;border:1px solid #286174;padding:22px;text-align:center;background:linear-gradient(110deg,#102e3a,#10212e,#16404a);color:#c8f8f3;font-size:20px;font-weight:700}
+.footer{text-align:center;padding:23px;color:#78949e;border-top:1px solid #1e3a49;margin-top:22px;font-size:13px}
+.modal{display:none;position:fixed;inset:0;background:#000b;z-index:100;align-items:center;justify-content:center;padding:16px}
+.modal.open{display:flex}.modalbox{background:#101e2b;border:1px solid #2b6872;border-radius:18px;padding:20px;width:min(520px,100%);max-height:90dvh;overflow:auto;box-shadow:0 20px 60px #0009}
+.modalbox h2{margin:0 0 14px;color:#bff8ef;font-size:21px}.modalbox p{line-height:1.9;color:#c4d9dc}
+.close{float:left;background:none;border:0;font-size:25px;color:#a9c4c8;line-height:1}
+.action{background:linear-gradient(135deg,#16a99f,#087e83);border:0;border-radius:11px;padding:10px 16px;color:white;font-weight:700}
+.secondary{background:#142c3b;border:1px solid #2b5868;border-radius:11px;padding:9px 14px}
+.menuItems button:disabled span:last-child{margin-right:auto;font-size:11px;color:#7d969e}
+.clanSearch{width:100%;padding:12px;border:1px solid #2a5c6c;border-radius:12px;background:#0b1722;color:#fff;margin:8px 0 14px;outline:none}
+.clanItem{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px;border:1px solid #244a5a;border-radius:13px;background:#122635;margin:9px 0}
+.clanMark{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:#123e49;color:var(--teal);font-weight:800;font-size:23px}
+.clanMeta{flex:1}.clanMeta strong{display:block}.clanMeta small{color:var(--muted)}
+.detailLine{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #233b49}
+.detailLine span:last-child{color:#c8f6ef;text-align:left}
+.chatbox{width:100%;height:100dvh;max-height:100dvh;min-height:0;display:flex;flex-direction:column;overflow:hidden;border-radius:0;padding:14px}
+#aiModal{padding:0;align-items:stretch;justify-content:stretch}
+#aiModal .chatbox{margin:0}
+.chatbox h2{flex:0 0 auto}
+.chatrow,.chatStatus{flex:0 0 auto}
+.chatlog{flex:1 1 0;overflow-y:auto;overscroll-behavior:contain;min-height:0;max-height:none;background:#0a1721;border:1px solid #1e3d4b;border-radius:12px;padding:12px;margin:12px 0;scroll-behavior:auto}
+.msg{padding:10px 12px;margin:8px 0;border-radius:12px;white-space:pre-wrap;line-height:1.85;overflow-wrap:anywhere}
+.userMsg{background:#124b52;margin-right:15%}.aiMsg{background:#142a38;margin-left:8%}
+.chatrow{display:flex;gap:8px}.chatrow input{flex:1;min-width:0;background:#0a1721;color:#fff;border:1px solid #286174;border-radius:12px;padding:12px;font:inherit}
+.chatrow button{background:#119b91;border:0;border-radius:12px;padding:10px 16px;color:white}.chatrow button:disabled{opacity:.5}
+.chatStatus{color:#9bc2c8;font-size:13px;min-height:22px}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}.top{height:68px;padding:10px 3%}.wrap{padding:15px}.hero{min-height:205px}.banner{font-size:17px;padding:18px}.balance{font-size:12px;margin-right:4px}.pill{padding:8px 10px}}
+
+.top{gap:10px}.topActions{display:flex;align-items:center;gap:8px}
+.logo{display:flex;align-items:center;gap:7px;letter-spacing:-1px}
+.logoMark{display:inline-grid;place-items:center;width:34px;height:34px;border:1px solid #31cfc1;border-radius:11px;color:#39e3d2;font-size:24px;line-height:1;transform:rotate(30deg);box-shadow:0 0 16px #20c9bb30}
+.logoMark+span{background:linear-gradient(100deg,#f2ffff,#70f2df 65%,#38b8d2);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logoDot{width:6px;height:6px;border-radius:50%;background:#e4b85b;align-self:flex-end;margin:0 0 7px;box-shadow:0 0 10px #e4b85b}
+.iconBtn{width:40px;height:40px;border:1px solid #2d6974;border-radius:13px;background:linear-gradient(145deg,#173746,#102330);color:#9cf5e8;font-size:22px;display:grid;place-items:center;box-shadow:0 4px 12px #0003}
+.iconBtn:active,.menuBtn:active,.pill:active{transform:scale(.96)}
+.menuBtn{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;padding:0;background:linear-gradient(145deg,#16404a,#102532);border-color:#2a7a80;color:#b9fff4}
+.menuBtn span{font-size:19px;letter-spacing:1px}
+.accountBtn{border-radius:13px;background:linear-gradient(145deg,#173443,#10232e);border-color:#2d6573}
+.uiIcon{color:#72e8d8;font-size:18px}.coinIcon{color:#f0ce76;text-shadow:0 0 10px #e6bc5844}
+.card h2{display:flex;align-items:center;gap:9px}
+.card h2 .cardIcon{width:34px;height:34px;display:grid;place-items:center;border-radius:11px;background:linear-gradient(145deg,#1d4a55,#112c39);border:1px solid #2c6570;font-size:18px;box-shadow:inset 0 1px #ffffff10}
+.menuIcon{width:32px;height:32px;display:grid;place-items:center;border-radius:10px;background:#183744;border:1px solid #2a5965;font-size:17px;flex:0 0 auto}
+.hero h1{letter-spacing:1px;text-shadow:0 0 8px #45ddcf66,0 5px 25px #16a99f55}
+.hero p{color:#a6d5d9}.banner{background:linear-gradient(110deg,#102e3a,#10212e,#17434b);border-color:#2b6b74;color:#bff7ed}
+body.light{background:#eaf3f4;color:#17313a}
+body.light .top{background:#f7ffffed;border-color:#b7d1d4}
+body.light .hero{background:radial-gradient(ellipse at 50% 45%,#c5f1ed 0,#e0f1f2 48%,#f3fbfb 100%);border-color:#b7d1d4}
+body.light .hero h1{color:#16424a}body.light .hero p{color:#436d74}
+body.light .card,body.light .modalbox{background:linear-gradient(145deg,#fff,#eaf4f5);border-color:#b8d5d8;color:#17313a}
+body.light .card h2,body.light .modalbox h2{color:#15545a}
+body.light .empty{background:#f5fbfb;border-color:#d0e2e4;color:#78949a}
+body.light .menuItems,body.light .drop{background:#f7ffff;border-color:#b5d2d6}
+body.light .menuItems button{color:#17313a;border-color:#d5e5e6}
+body.light .menuItems button:not(:disabled):hover{background:#e4f3f3}
+body.light .menuIcon{background:#e2f1f1;border-color:#c2dddd}
+body.light .clanItem{background:#f1f9f9;border-color:#c5dddf}
+body.light .clanMeta small,body.light .menuItems .menuNote{color:#65838a}
+body.light .modal{background:#17313a66}
+body.light .clanSearch,body.light .chatrow input,body.light .chatlog{background:#f6fcfc;color:#17313a;border-color:#bdd8da}
+body.light .userMsg{background:#cceee9;color:#153c40}
+body.light .aiMsg{background:#e4eff1;color:#17313a}
+body.light .chatStatus{color:#456d73}
+body.light .secondary{background:#e4f1f2;color:#17434a;border-color:#bdd6d8}
+body.light .iconBtn,body.light .menuBtn,body.light .accountBtn{background:#e1f0f1;color:#17616a;border-color:#afd0d4}
+body.light .footer{color:#67858a;border-color:#c9dfe0}
+@media(max-width:420px){.logo{font-size:21px}.logoMark{width:29px;height:29px;font-size:20px}.topActions{gap:5px}.iconBtn,.menuBtn{width:36px;height:36px}.accountBtn{padding:8px 10px;font-size:12px}.balance{font-size:11px}}
+
+
+/* اصلاح چیدمان نسخه ۱۱ */
+.logo{gap:9px;color:#dffffb;text-shadow:0 0 18px #20c9bb55}
+.logoMark{width:42px;height:42px;transform:none;border:0;border-radius:13px;background:linear-gradient(145deg,#1b5962,#102b3b);box-shadow:0 0 0 1px #48d8cb66,inset 0 1px #ffffff30,0 7px 18px #0005;padding:5px}
+.logoMark svg{width:100%;height:100%;overflow:visible}
+.logoMark svg path:first-child{fill:#102a38;stroke:#55e6d5;stroke-width:1.8}
+.logoMark svg path:last-child{fill:none;stroke:#e5fffb;stroke-width:4.2;stroke-linecap:round;stroke-linejoin:round}
+.logoMark+span{font-size:1.08em;letter-spacing:-1.5px;background:linear-gradient(100deg,#ffffff 5%,#9af5e8 58%,#52c7dc);-webkit-background-clip:text;background-clip:text;color:transparent}
+.walletDock{width:max-content;max-width:100%;margin:22px auto 4px;display:flex;align-items:center;gap:10px;padding:11px 17px;border:1px solid #315d69;border-radius:15px;background:linear-gradient(120deg,#132b39,#10212e);box-shadow:0 8px 22px #0003;color:#a9c5c9}
+.walletIcon{width:29px;height:29px;border-radius:9px;display:grid;place-items:center;background:#3d3825;color:#f3d47c;font-size:18px}
+.walletDock strong{font-size:19px;color:#f3d47c;font-variant-numeric:tabular-nums}
+.walletUnit{color:#e4c979;font-size:13px;font-weight:700}
+.walletLabel{font-size:13px}.walletInfo{display:flex;flex-direction:column;gap:2px}.walletTopline{display:flex;align-items:center;gap:8px}.walletRankLine{font-size:12px;color:var(--muted)}.walletRankLine strong{color:#f0cbd0;font-weight:800}body.light .walletRankLine{color:#76505a}body.light .walletRankLine strong{color:#8f3447}
+#aiModal{padding:0!important;inset:0;width:100vw;height:100dvh}
+#aiModal .modalbox.chatbox{width:100vw!important;max-width:none!important;height:100dvh!important;max-height:100dvh!important;min-height:100dvh!important;margin:0;border:0;border-radius:0;padding:18px clamp(14px,3vw,34px) max(14px,env(safe-area-inset-bottom));display:flex;flex-direction:column;overflow:hidden}
+#aiModal .chatbox h2{padding:4px 44px 12px 0;margin:0;min-height:48px;border-bottom:1px solid #214657}
+#aiModal .chatbox .close{position:absolute;top:13px;left:16px;z-index:2;width:38px;height:38px;border:1px solid #315b68;border-radius:12px;background:#142c3a;float:none}
+#aiModal .chatlog{width:100%;flex:1 1 auto;min-height:0;max-height:none;margin:14px 0;padding:14px;overflow-y:auto}
+#aiModal .chatrow{width:100%;padding-bottom:2px}
+#aiModal .chatrow input{min-height:48px}
+#aiModal .chatrow button{min-width:76px}
+@media(max-width:720px){.walletDock{margin:17px auto 2px;padding:9px 14px}.logoMark{width:36px;height:36px}.logo{font-size:22px}#aiModal .modalbox.chatbox{padding:12px 11px max(10px,env(safe-area-inset-bottom))}#aiModal .chatlog{margin:10px 0;padding:10px}.aiMsg{margin-left:2%}.userMsg{margin-right:8%}}
+body.light .walletDock{background:linear-gradient(120deg,#f8ffff,#e5f3f4);border-color:#bdd9db;color:#42666d}
+body.light #aiModal .chatbox{background:#f2f9fa;border-color:#b8d5d8}
+body.light #aiModal .chatbox h2{border-color:#c9dfe0}
+body.light #aiModal .chatbox .close{background:#e3f1f2;color:#17616a;border-color:#b4d2d5}
+
+
+/* طراحی اختصاصی پنجرهٔ مشاهدهٔ کلن */
+#detailModal .modalbox{width:min(570px,100%);padding:22px;background:radial-gradient(ellipse at 50% 0%,#174653 0,transparent 58%),linear-gradient(155deg,#122637,#0b1722);border-color:#367985;box-shadow:0 24px 80px #000b}
+#detailModal .modalbox>h2{display:none}
+.clanDetailHero{display:flex;align-items:center;gap:14px;padding:18px;margin:10px 0 17px;border:1px solid #315d70;border-radius:18px;background:linear-gradient(120deg,#193747,#102431);position:relative;overflow:hidden}
+.clanDetailHero:after{content:"";position:absolute;width:150px;height:150px;border:1px solid #4ed7ca22;border-radius:35px;transform:rotate(35deg);left:-48px;top:-70px}
+.clanDetailHero.official{border-color:#9c8047;background:linear-gradient(115deg,#40351f,#1a2d39 70%,#102431)}
+.clanCrest{width:64px;height:64px;flex:0 0 64px;display:grid;place-items:center;border-radius:19px;border:1px solid #55d9cd;background:linear-gradient(145deg,#1b5962,#102b3b);color:#bafff5;font-size:34px;font-weight:900;box-shadow:0 0 25px #20c9bb22,inset 0 1px #fff3}
+.official .clanCrest{border-color:#e6c878;color:#ffe9a5;background:linear-gradient(145deg,#78602d,#302b24);box-shadow:0 0 25px #e6bc5830}
+.clanHeadingText{display:flex;flex-direction:column;gap:5px;min-width:0}.clanHeadingText strong{font-size:23px;color:#f0fffc}.clanHeadingText small{font-size:12px;color:#a5c5ca}
+.officialSeal{margin-right:auto;align-self:flex-start;white-space:nowrap;padding:6px 9px;border-radius:20px;background:#594724;color:#ffe8a1;border:1px solid #a98a4c;font-size:11px;font-weight:800}
+.clanStats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0 22px}
+.clanStat{min-width:0;display:flex;flex-direction:column;align-items:center;gap:5px;padding:12px 5px;border-radius:14px;border:1px solid #294d5d;background:linear-gradient(145deg,#142e3d,#0d1d29);text-align:center}
+.statIcon{font-size:20px;color:#62e1d2}.clanStat small{font-size:11px;color:#94b4bc}.clanStat strong{font-size:14px;color:#e4fbf7;overflow-wrap:anywhere}
+.membersHeading{font-size:16px;color:#c9f8f0;margin:0 0 10px;padding-bottom:9px;border-bottom:1px solid #294b59}
+.memberCard{display:flex;align-items:center;gap:11px;padding:12px;margin:9px 0;border:1px solid #294c5c;border-radius:15px;background:linear-gradient(110deg,#142c3a,#10212e)}
+.memberAvatar{width:43px;height:43px;flex:0 0 43px;display:grid;place-items:center;border-radius:13px;background:#183d49;border:1px solid #34717a;color:#9bf3e7;font-size:24px}
+.memberInfo{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}.memberInfo strong{color:#effffc;font-size:14px}.memberInfo small{color:#9dbcc2;font-size:11px;line-height:1.7}
+.sigmaMember{border-color:#438f91;background:linear-gradient(110deg,#173e49,#172c3b 75%);box-shadow:inset 0 0 22px #42d7cb12}
+.sigmaMember .memberAvatar{background:linear-gradient(145deg,#176d70,#173a50);border-color:#62dace;color:#d5fffa;font-size:27px}
+.sigmaMember .memberInfo strong{color:#c8fff6}.sigmaMember .memberInfo small{color:#a9e0dc}
+.sigmaBadge,.leaderBadge{font-size:10px;font-weight:800;white-space:nowrap;padding:6px 8px;border-radius:9px}
+.sigmaBadge{color:#cafff6;background:#164b50;border:1px solid #4ba9a3}.leaderBadge{color:#aaf4eb;background:#16454b;border:1px solid #347e7c}
+body.light #detailModal .modalbox{background:linear-gradient(155deg,#f8ffff,#e7f2f3);border-color:#b4d2d5}
+body.light .clanDetailHero,body.light .memberCard,body.light .clanStat{background:#e9f4f4;border-color:#bdd7d9}
+body.light .clanHeadingText strong,body.light .memberInfo strong,body.light .clanStat strong{color:#173c43}
+body.light .clanHeadingText small,body.light .memberInfo small,body.light .clanStat small{color:#52747a}
+body.light .sigmaMember{background:linear-gradient(110deg,#dff7f3,#edf4f2);border-color:#9acfc9}
+body.light .sigmaMember .memberInfo strong{color:#15545a}body.light .sigmaMember .memberInfo small{color:#477b7d}
+@media(max-width:420px){#detailModal .modalbox{padding:17px 13px}.clanStats{gap:5px}.clanStat{padding:10px 3px}.clanStat strong{font-size:12px}.clanCrest{width:54px;height:54px;flex-basis:54px}.clanHeadingText strong{font-size:20px}.officialSeal{font-size:9px;padding:5px 6px}.sigmaBadge,.leaderBadge{font-size:9px;padding:5px}}
+
+
+/* هویت بصری تازهٔ لالوچی: Obsidian / Crimson / Silver */
+:root{--bg:#090a0e;--panel:#14151b;--panel2:#1c1d25;--line:#39313a;--teal:#e04b5a;--teal2:#a9273a;--txt:#f2f0f1;--muted:#aaa2aa;--gold:#d8c6bd}
+body{background:radial-gradient(ellipse at 50% -18%,#48202a 0,transparent 42%),radial-gradient(ellipse at 100% 70%,#24202a 0,transparent 38%),#090a0e;color:#f2f0f1}
+.top{background:#101116ed;border-color:#3b2c34;box-shadow:0 8px 28px #0005}
+.logo{color:#f0dfe2;text-shadow:0 0 22px #e04b5a44}
+.logoMark{border-color:#e04b5a;color:#ff7884;box-shadow:0 0 18px #e04b5a38;background:linear-gradient(145deg,#351923,#17151c)}
+.logoMark+span{background:linear-gradient(100deg,#fff,#f08a94 58%,#b9aeb7);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logoDot{background:#e04b5a;box-shadow:0 0 10px #e04b5a}
+.pill,.menuBtn,.iconBtn,.accountBtn{background:linear-gradient(145deg,#29202a,#17171e);border-color:#68404b;color:#f1dfe2}
+.menuBtn{background:linear-gradient(145deg,#552633,#211820);border-color:#a84657;color:#ffe8eb}
+.menuItems{background:#15151c;border-color:#68404b;box-shadow:0 18px 45px #000b}
+.menuItems button{border-color:#302a33}.menuItems button:not(:disabled):hover{background:#2c1d26}
+.menuIcon{background:linear-gradient(145deg,#39212b,#211b24);border-color:#69404b}
+.hero{background:radial-gradient(ellipse at 50% 45%,#572633 0,#2a1b25 36%,#101116 78%);border-color:#673440;position:relative;overflow:hidden}
+.hero:before,.hero:after{content:"";position:absolute;width:230px;height:230px;border:1px solid #e04b5a22;transform:rotate(45deg);pointer-events:none}
+.hero:before{top:-155px;right:8%;border-radius:35px}.hero:after{bottom:-175px;left:10%;border-radius:35px}
+.hero h1{color:#fff4f5;text-shadow:0 0 12px #e04b5a55,0 5px 28px #0009;letter-spacing:2px}
+.hero p{color:#d2b8bd}
+.card{background:linear-gradient(145deg,#1b1b23,#111218);border-color:#42333c;box-shadow:0 12px 30px #0004;position:relative;overflow:hidden}
+.card:before{content:"";position:absolute;top:0;right:18px;width:46px;height:2px;background:linear-gradient(90deg,transparent,#e04b5a,transparent)}
+.card h2{color:#f0dfe2}.card h2 .cardIcon{background:linear-gradient(145deg,#492530,#241a23);border-color:#75404d;color:#ff9aa3;box-shadow:inset 0 1px #ffffff12}
+.empty{background:#101116;border-color:#332b33;color:#8e858e}
+.banner{background:linear-gradient(110deg,#321b25,#17171e 55%,#42202c);border-color:#75404d;color:#f4dfe2;box-shadow:0 12px 30px #0004}
+.footer{border-color:#332a33;color:#887e88}
+.modal{background:#030307c9;backdrop-filter:blur(7px)}
+.modalbox{background:linear-gradient(155deg,#1c1b23,#101116);border-color:#75404d;box-shadow:0 24px 70px #000b}
+.modalbox h2{color:#ffdce1}.close{color:#d2aeb5}
+.action{background:linear-gradient(135deg,#e04b5a,#9e263b);box-shadow:0 6px 18px #e04b5a30}
+.secondary{background:#28202a;border-color:#68404b;color:#f2dfe3}
+.clanSearch,.chatrow input{background:#101116;border-color:#68404b;color:#fff}
+.clanItem{background:linear-gradient(110deg,#211b24,#15151c);border-color:#49333e}
+.clanMark{background:linear-gradient(145deg,#4b2430,#211a23);color:#ff9ba5}
+.detailLine{border-color:#382c35}.detailLine span:last-child{color:#f2cbd0}
+.chatlog{background:#0d0e13;border-color:#3b303a}.userMsg{background:#512631}.aiMsg{background:#211e27}
+.chatrow button{background:linear-gradient(135deg,#e04b5a,#a52b40)}.chatStatus{color:#c99da5}
+.walletDock{background:linear-gradient(110deg,#28202a,#17171e);border-color:#68404b;color:#d8c6bd}
+.walletIcon{background:#49242e;color:#ff9ba5}.walletDock strong,.walletUnit{color:#f0cbd0}
+#detailModal .modalbox{background:radial-gradient(ellipse at 50% 0%,#48232e 0,transparent 58%),linear-gradient(155deg,#1c1b23,#101116);border-color:#87505a}
+.clanDetailHero{border-color:#65404a;background:linear-gradient(120deg,#30212a,#17171e)}
+.clanDetailHero.official{border-color:#b65a68;background:linear-gradient(115deg,#49232d,#211b24 70%,#14151b)}
+.clanCrest{border-color:#e05a69;background:linear-gradient(145deg,#702b3a,#271b25);color:#ffe3e6;box-shadow:0 0 25px #e04b5a2b}
+.official .clanCrest{border-color:#e4b8bd;color:#fff0f1;background:linear-gradient(145deg,#743440,#33202a)}
+.officialSeal{background:#552a35;color:#ffe3e6;border-color:#a95a68}
+.clanStat{border-color:#46333e;background:linear-gradient(145deg,#24202a,#15151c)}
+.statIcon{color:#f07a87}.clanStat strong{color:#f5e7e9}.membersHeading{color:#f0dce0;border-color:#46333e}
+.memberCard{border-color:#44313c;background:linear-gradient(110deg,#241d26,#17171e)}
+.memberAvatar{background:#39232c;border-color:#75404d;color:#ffadb5}
+.sigmaMember{border-color:#b44d5d;background:linear-gradient(110deg,#48232d,#211b24 75%);box-shadow:inset 0 0 22px #e04b5a12}
+.sigmaMember .memberAvatar{background:linear-gradient(145deg,#7a2e3e,#3b202b);border-color:#e06a78;color:#fff0f2}
+.sigmaMember .memberInfo strong{color:#ffe4e7}.sigmaMember .memberInfo small{color:#d8b3b9}
+.sigmaBadge{color:#ffe8eb;background:#612b37;border-color:#b85b69}.leaderBadge{color:#f5dfe2;background:#3b2630;border-color:#80505b}
+body.light{background:#f3eeee;color:#292127}
+body.light .top{background:#fffafbed;border-color:#e0cbd0}
+body.light .logoMark{background:#fff0f2;border-color:#bd5968;color:#a72c40}
+body.light .hero{background:radial-gradient(ellipse at 50% 45%,#f0cbd0 0,#f5e4e6 48%,#fffafa 100%);border-color:#e0c2c8}
+body.light .hero h1{color:#542631}body.light .hero p{color:#80545e}
+body.light .card,body.light .modalbox{background:linear-gradient(145deg,#fffafa,#f1e8eb);border-color:#dfc5cb;color:#292127}
+body.light .card h2,body.light .modalbox h2{color:#622d39}
+body.light .card h2 .cardIcon,body.light .menuIcon{background:#f5e2e6;border-color:#e2c0c7;color:#a83247}
+body.light .empty{background:#fbf6f7;border-color:#ead9dd;color:#927d83}
+body.light .menuItems,body.light .drop{background:#fffafb;border-color:#dfc5cb}
+body.light .menuItems button{color:#33252b;border-color:#ead9dd}body.light .menuItems button:not(:disabled):hover{background:#f6e7ea}
+body.light .clanItem,body.light .memberCard,body.light .clanStat{background:#fff7f8;border-color:#e4cbd0}
+body.light .clanMeta small,body.light .menuItems .menuNote{color:#896d75}
+body.light .clanSearch,body.light .chatrow input,body.light .chatlog{background:#fffafb;color:#33252b;border-color:#dfc5cb}
+body.light .userMsg{background:#f1d4da;color:#4b2630}body.light .aiMsg{background:#f1e7ea;color:#33252b}
+body.light .secondary,body.light .iconBtn,body.light .menuBtn,body.light .accountBtn{background:#f5e5e8;color:#6b2d3b;border-color:#dfbdc5}
+body.light .walletDock{background:linear-gradient(110deg,#fff7f8,#f1e4e7);border-color:#dfc5cb;color:#76505a}
+body.light .walletDock strong,body.light .walletUnit{color:#8f3447}
+body.light #detailModal .modalbox{background:linear-gradient(155deg,#fffafa,#f1e8eb);border-color:#dfc5cb}
+body.light .clanDetailHero,body.light .memberCard,body.light .clanStat{background:#f8edef;border-color:#e2c6cc}
+body.light .clanHeadingText strong,body.light .memberInfo strong,body.light .clanStat strong{color:#43242c}
+body.light .clanHeadingText small,body.light .memberInfo small,body.light .clanStat small{color:#805e67}
+body.light .sigmaMember{background:linear-gradient(110deg,#f5e0e4,#f9eff1);border-color:#d9aab3}
+body.light .sigmaMember .memberInfo strong{color:#632c39}body.light .sigmaMember .memberInfo small{color:#85515d}
+@media(max-width:720px){.hero:before{right:-100px}.hero:after{left:-100px}}
+
+
+/* نشان اختصاصی لالوچی */
+.logoMark{width:46px;height:46px;flex:0 0 46px;padding:0;border:1px solid #9d4654;border-radius:12px;overflow:hidden;background:#09090d;box-shadow:0 0 18px #e04b5a55}
+.logoMark img{display:block;width:100%;height:100%;object-fit:cover}
+.hero{padding:25px 18px 29px;gap:0}
+.heroLogo{display:block;width:clamp(150px,25vw,218px);height:auto;max-height:205px;object-fit:contain;margin:0 auto 5px;filter:drop-shadow(0 8px 24px #e04b5a55)}
+.hero h1{display:none}
+@media(max-width:420px){.logoMark{width:40px;height:40px;flex-basis:40px}.heroLogo{width:164px;max-height:160px}}
+
+</style>
+<style>
+
+/* LALOCHI custom wordmark + compact shop */
+.logo{min-width:0}
+.wordmark{position:relative;display:inline-flex;align-items:center;gap:1px;direction:ltr;font-family:Arial,Helvetica,sans-serif;font-size:clamp(22px,3.4vw,29px);font-weight:950;letter-spacing:1.9px;line-height:1;color:#f4eef0;text-shadow:0 2px 0 #6e303c,0 0 16px #e04b5a35;white-space:nowrap}
+.wordmark:after{content:none!important}
+.wordmarkL{font-size:1.28em;font-style:italic;line-height:.8;color:#f05b6b;margin-right:1px;text-shadow:0 0 13px #e04b5a77;transform:skewX(-9deg)}
+.wordmarkDot{color:#f05b6b;font-size:1.15em;font-weight:900;margin-left:1px;transform:skewX(-12deg)}
+.heroWordmark{display:flex;justify-content:center;align-items:baseline;gap:1px;font-family:Arial,Helvetica,sans-serif;font-size:clamp(40px,8vw,66px);font-weight:950;letter-spacing:4px;line-height:1;color:#f4eef0;text-shadow:0 3px 0 #71303d,0 0 24px #e04b5a44;margin:0 auto 12px;direction:ltr}
+.heroWordmark:after{content:none!important;display:none!important}
+.heroWordmark .heroL{font-size:1.18em;font-style:italic;color:#f05b6b;text-shadow:0 0 16px #e04b5a88;transform:skewX(-9deg)}
+.heroWordmark span:last-child{color:#f05b6b}
+.shopBox{width:min(560px,100%)}
+.shopProduct{border:1px solid #70404a;border-radius:15px;padding:17px;background:linear-gradient(145deg,#211820,#121217 72%);box-shadow:inset 0 1px #ffffff0b,0 12px 28px #0004}
+.shopProductTop,.shopProductBottom{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0;flex-wrap:wrap}
+.limitedTag{font:800 10px Arial,sans-serif;letter-spacing:1.5px;color:#ffb2ba;border:1px solid #a84b5a;padding:6px 9px;border-radius:6px}
+.shopProductCode{font:700 10px Arial,sans-serif;letter-spacing:1px;color:#927f86}
+.shopProduct h3{direction:ltr;text-align:left;font:800 clamp(18px,4vw,23px)/1.45 Arial,Helvetica,sans-serif;letter-spacing:.1px;color:#f4e8ea;margin:23px 0 25px;overflow-wrap:anywhere}
+.shopPrice{display:flex;align-items:baseline;gap:7px;color:#d8c6bd}.shopPrice strong{font:900 25px Arial,sans-serif;color:#f0cbd0}.shopPrice span{font-size:12px;color:#c5aeb3}
+.shopProduct .action{min-width:112px;max-width:100%;flex:0 1 auto;white-space:nowrap;box-sizing:border-box}.shopProduct .action:disabled{opacity:.65;cursor:default}
+.shopOwned{margin-top:14px;padding:9px 11px;border-radius:9px;background:#39232c;border:1px solid #81505a;color:#ffdce1;font-size:13px}
+body.light .wordmark,body.light .heroWordmark{color:#542631;text-shadow:0 1px 0 #e2c2c8}
+body.light .wordmarkL,body.light .wordmarkDot,body.light .heroWordmark .heroL,body.light .heroWordmark span:last-child{color:#b52f45}
+body.light .shopProduct{background:linear-gradient(145deg,#fff7f8,#f0e5e8);border-color:#dfbdc5}
+body.light .shopProduct h3{color:#45232c}
+body.light .limitedTag{color:#8f3042;border-color:#cf8792}
+body.light .shopProductCode,body.light .shopPrice span{color:#886a72}
+body.light .shopPrice strong{color:#8f3042}
+body.light .shopOwned{background:#f5e2e6;color:#74303e;border-color:#d9aab3}
+@media(max-width:420px){.wordmark{font-size:19px;letter-spacing:1.2px}.heroWordmark{letter-spacing:2.5px}.shopProduct{padding:14px}.shopProductBottom{align-items:center;gap:10px}.shopProduct .action{min-width:0;padding:9px 12px;font-size:13px}}
+
+</style>
+</head>
+<body>
+<header class="top">
+  <button class="pill accountBtn" id="account"><span class="uiIcon"><svg class="lineIcon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a8 8 0 0 0-16 0v2"/><circle cx="12" cy="7" r="4"/></svg></span> اکانت</button>
+  <div class="logo" aria-label="Lalochi"><span class="wordmark" aria-label="LALOCHI"><span class="wordmarkL">L</span><span>ALOCHI</span><span class="wordmarkDot">/</span></span></div>
+  <div class="topActions">
+    <button class="iconBtn" id="themeBtn" aria-label="روشن / تاریک" title="روشن / تاریک">☼</button>
+    <button class="menuBtn" id="menuBtn" aria-label="منو" title="منو"><span>☰</span></button>
+  </div>
+  <div class="drop" id="accountDrop"><button class="pill" onclick="openAccount()">پروفایل کاربری</button></div>
+</header>
+
+<nav class="menuItems" id="menu">
+  <button onclick="openAIChat()"><span class="menuIcon"><svg class="lineIcon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="13" rx="3"/><path d="M12 3v4M8 12h.01M16 12h.01M9 16h6"/></svg></span><span>سوال از هوش مصنوعی لالوچی</span></button>
+  <button onclick="openClans()"><span class="menuIcon"><svg class="lineIcon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 4 16 16M7 3l2 2-4 4-2-2zM17 21l2-2 2 2-2 2zM20 4 4 20M17 3l-2 2 4 4 2-2zM7 21l-2-2-2 2 2 2z"/></svg></span><span>کلن‌ها</span></button>
+  <button onclick="openShop()"><span class="menuIcon"><svg class="lineIcon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.4L22 8H6"/><circle cx="10" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M9 8V5a3 3 0 0 1 6 0v3"/></svg></span><span>خرید</span></button>
+  <div class="menuNote">بخش‌های دیگر فعلاً غیرفعال‌اند</div>
+  <button disabled><span class="menuIcon"><svg class="lineIcon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14M3 5.5A2.5 2.5 0 0 1 5.5 3H12v18H5.5A2.5 2.5 0 0 0 3 23zM21 5.5A2.5 2.5 0 0 0 18.5 3H12v18h6.5A2.5 2.5 0 0 1 21 23z"/></svg></span><span>داستان‌ها</span><span>به‌زودی</span></button>
+  <button disabled><span class="menuIcon"><svg class="lineIcon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.8 7.3L3 21l2.2-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg></span><span>انتقادات</span><span>به‌زودی</span></button>
+  <button disabled><span class="menuIcon"><svg class="lineIcon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M8 14a6 6 0 1 1 8 0c-1 .8-1.5 1.8-1.5 4h-5c0-2.2-.5-3.2-1.5-4z"/></svg></span><span>پیشنهادها</span><span>به‌زودی</span></button>
+  <button disabled><span class="menuIcon"><svg class="lineIcon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h4m-2-2v4m8-2h.01M18 10h.01M7 7h10a4 4 0 0 1 3.9 3.1l1 5A3 3 0 0 1 17 18l-2-2H9l-2 2a3 3 0 0 1-4.9-2.9l1-5A4 4 0 0 1 7 7z"/></svg></span><span>تست لالوچی</span><span>به‌زودی</span></button>
+</nav>
+
+<section class="hero"><div class="heroBrand"><div class="heroWordmark"><span class="heroL">L</span>ALOCHI<span>/</span></div><h1>لالوچی</h1><p>دنیای سرگرمی، خلاقیت و رقابت</p></div></section>
+<main class="wrap">
+  <div class="grid">
+    <section class="card"><h2>ایونت‌ها</h2><div class="empty">هیچی</div></section>
+    <section class="card"><h2>اینچنر</h2><div class="empty">هیچی</div></section>
+    <section class="card"><h2>جوایز</h2><div class="empty">هیچی</div></section>
+    <section class="card wide"><h2>اخبار و اطلاعیه‌ها</h2><div class="empty">هیچی</div></section>
+  </div>
+  <div class="walletDock"><span class="walletIcon">✦</span><div class="walletInfo"><div class="walletTopline"><span class="walletLabel">موجودی محسینی</span><strong><span id="balance">20</span></strong><span class="walletUnit">محسینی</span></div><div class="walletRankLine">درجه شما: <strong id="balanceRank">خیلی گدا</strong></div></div></div>
+  <div class="banner">با لالوچی، داستان خودت رو بساز!</div>
+</main>
+<footer class="footer">تمامی حقوق محفوظ است © لالوچی</footer>
+
+<div class="modal" id="shopModal">
+ <div class="modalbox shopBox">
+  <button class="close" onclick="closeModal('shopModal')">×</button>
+  <h2><svg class="lineIcon headingIcon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.4L22 8H6"/><circle cx="10" cy="21" r="1"/><circle cx="19" cy="21" r="1"/></svg> فروشگاه لالوچی</h2>
+  <article class="shopProduct">
+   <div class="shopProductTop"><span class="limitedTag">LIMITED EDITION</span><span class="shopProductCode">01 / LALOCHI</span></div>
+   <h3>Khar Maghzoz Cash Scanner v1.7 Limited Edition</h3>
+   <div class="shopProductBottom"><div class="shopPrice"><strong>2,500</strong><span>محسینی</span></div><button class="action" id="buyScannerBtn" onclick="buyScanner()">خرید آیتم</button></div>
+   <div class="rankPanel" id="shopRank" aria-live="polite"><span>درجه شما:</span> <strong id="shopRankName">خیلی گدا</strong></div>
+   <div class="shopOwned" id="shopOwned" hidden>این آیتم به حساب تو اضافه شده است.</div>
+  </article>
+ </div>
+</div>
+<div class="modal" id="clanModal">
+ <div class="modalbox">
+  <button class="close" onclick="closeModal('clanModal')">×</button>
+  <h2><svg class="lineIcon headingIcon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 4 16 16M7 3l2 2-4 4-2-2zM17 21l2-2 2 2-2 2zM20 4 4 20"/></svg> کلن‌های لالوچی</h2>
+  <div style="color:var(--muted);font-size:13px">کلن موردنظرت رو جست‌وجو کن یا جزئیاتش رو ببین.</div>
+  <input id="clanSearch" class="clanSearch" placeholder="جست‌وجوی نام کلن..." oninput="renderClans()">
+  <div id="clanList"></div>
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px">
+   <span style="font-size:13px;color:var(--muted)">هزینه ساخت کلن: ۶۰۰ محسینی</span>
+   <button class="action" onclick="createClan()">ساخت کلن</button>
+  </div>
+ </div>
+</div>
+<div class="modal" id="detailModal"><div class="modalbox"><button class="close" onclick="closeModal('detailModal')">×</button><h2 id="detailTitle">مشاهده کلن</h2><div id="detailBody"></div></div></div>
+<div class="modal" id="aiModal">
+ <div class="modalbox chatbox">
+  <button class="close" onclick="closeAIChat()">×</button>
+  <h2><svg class="lineIcon headingIcon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="13" rx="3"/><path d="M12 3v4M8 12h.01M16 12h.01M9 16h6"/></svg> هوش مصنوعی لالوچی</h2>
+  <div class="chatlog" id="chatlog"></div>
+  <div class="chatStatus" id="chatStatus"></div>
+  <div class="chatrow"><input id="aiInput" placeholder="سوالت رو درباره لالوچی بنویس..." maxlength="2000"><button id="aiSend">ارسال</button></div>
+ </div>
+</div>
+<div class="modal" id="modal"><div class="modalbox"><button class="close" id="close">×</button><h2 id="modalTitle"></h2><p id="modalText"></p></div></div>
+
+<script src="https://js.puter.com/v2/"></script>
+<script>
+const menu=document.getElementById('menu'),accountDrop=document.getElementById('accountDrop');
+const themeBtn=document.getElementById('themeBtn');
+function applyTheme(theme){document.body.classList.toggle('light',theme==='light');themeBtn.textContent=theme==='light'?'☾':'☼';themeBtn.title=theme==='light'?'حالت تاریک':'حالت روشن';localStorage.setItem('lalochi_theme',theme)}
+applyTheme(localStorage.getItem('lalochi_theme')||'dark');
+themeBtn.onclick=()=>applyTheme(document.body.classList.contains('light')?'dark':'light');
+
+document.getElementById('menuBtn').onclick=()=>{menu.classList.toggle('open');accountDrop.classList.remove('open')};
+document.getElementById('account').onclick=()=>{accountDrop.classList.toggle('open');menu.classList.remove('open')};
+function showModal(t,m){document.getElementById('modalTitle').textContent=t;document.getElementById('modalText').textContent=m;document.getElementById('modal').classList.add('open');menu.classList.remove('open');accountDrop.classList.remove('open')}
+document.getElementById('close').onclick=()=>closeModal('modal');
+function closeModal(id){document.getElementById(id).classList.remove('open')}
+document.getElementById('modal').onclick=e=>{if(e.target.id==='modal')closeModal('modal')};
+document.addEventListener('click',e=>{if(!e.target.closest('#menuBtn')&&!e.target.closest('#menu')&&!e.target.closest('#account')&&!e.target.closest('#accountDrop')){menu.classList.remove('open');accountDrop.classList.remove('open')}});
+
+const BALANCE_KEY='lalochi_balance_v2';
+let balance=localStorage.getItem(BALANCE_KEY);
+if(balance===null){balance='20';localStorage.setItem(BALANCE_KEY,balance);localStorage.setItem('lalochi_gift_received_v2','yes')}
+function setBalance(n){balance=String(n);localStorage.setItem(BALANCE_KEY,balance);document.getElementById('balance').textContent=Number(balance).toLocaleString('en-US');const rankEl=document.getElementById('balanceRank');if(rankEl)rankEl.textContent=getBalanceRank(balance)}
+function openAccount(){showModal('پروفایل کاربری','اطلاعات پروفایل کاربری لالوچی در این بخش قرار می‌گیرد.');}
+function insufficientFunds(title,cost){const current=Number(balance)||0;showModal(title,'موجودی فعلی: '+current.toLocaleString('en-US')+' محسینی\nدرجه حساب: '+getBalanceRank(current)+'\n\nهزینه موردنیاز: '+Number(cost).toLocaleString('en-US')+' محسینی\nمقدار کمبود: '+Math.max(0,cost-current).toLocaleString('en-US')+' محسینی');}
+setBalance(Math.max(0,Number(balance)||0));
+const SCANNER_ITEM_KEY='lalochi_scanner_v17_owned';
+function openShop(){menu.classList.remove('open');accountDrop.classList.remove('open');document.getElementById('shopModal').classList.add('open');refreshShop()}
+function getBalanceRank(amount){const n=Math.max(0,Number(amount)||0);if(n>=1000000000)return'هنوز زوده به ممد خاله رباب برسی';if(n>=100000000)return'سرمایه‌دار افسانه‌ای';if(n>=10000000)return'وضعیت خوب';if(n>=1000000)return'عادی';if(n>=2000)return'خوبه';if(n>=1000)return'بازم خوبه';if(n>=600)return'پول کمه';if(n>=250)return'دست به دهنت می‌رسد';if(n>=100)return'فقیر';if(n>=20)return'خیلی گدا';return'گشنه'}
+function refreshShop(){const owned=localStorage.getItem(SCANNER_ITEM_KEY)==='yes';document.getElementById('shopOwned').hidden=!owned;document.getElementById('shopRankName').textContent=getBalanceRank(balance);const btn=document.getElementById('buyScannerBtn');btn.disabled=owned;btn.textContent=owned?'خریداری شده':'خرید آیتم'}
+function buyScanner(){if(localStorage.getItem(SCANNER_ITEM_KEY)==='yes'){showModal('آیتم خریداری شده','این آیتم قبلاً به حساب تو اضافه شده است.');return}const cost=2500;const current=Number(balance)||0;const rank=getBalanceRank(current);if(current<cost){insufficientFunds('محسینی کافی نیست',cost);return}if(!confirm('درجه شما: '+rank+'\nخرید Khar Maghzoz Cash Scanner v1.7 Limited Edition با قیمت ۲۵۰۰ محسینی؟'))return;setBalance(current-cost);localStorage.setItem(SCANNER_ITEM_KEY,'yes');refreshShop();showModal('خرید موفق','آیتم به حساب لالوچی تو اضافه شد.\nدرجه جدید شما: '+getBalanceRank(balance))}
+
+
+const OFFICIAL_CLAN={id:'official-lalochi',name:'لالوچی',official:true,mark:'L',level:null,members:[{name:'RIDEX',rank:'سازنده سایت و رهبر کلن',role:'leader'},{name:'ممد خاله رباب',rank:'قدرت برتر · اسطورهٔ خاموش',role:'sigma'}],stories:0};
+function getClans(){let list=[];try{list=JSON.parse(localStorage.getItem('lalochi_clans_v2')||'[]')}catch(e){};if(!Array.isArray(list))list=[];if(!list.some(c=>c.id===OFFICIAL_CLAN.id))list.unshift(OFFICIAL_CLAN);else list=list.map(c=>c.id===OFFICIAL_CLAN.id?OFFICIAL_CLAN:c);localStorage.setItem('lalochi_clans_v2',JSON.stringify(list));return list}
+let clans=getClans();
+function openClans(){menu.classList.remove('open');document.getElementById('clanModal').classList.add('open');document.getElementById('clanSearch').value='';renderClans()}
+function renderClans(){const q=(document.getElementById('clanSearch').value||'').trim().toLocaleLowerCase('fa');const host=document.getElementById('clanList');clans=getClans();const found=clans.filter(c=>(c.name||'').toLocaleLowerCase('fa').includes(q));host.innerHTML='';if(!found.length){host.innerHTML='<div class="empty">کلنی با این نام پیدا نشد.</div>';return}found.forEach(c=>{const item=document.createElement('div');item.className='clanItem';const mark=document.createElement('div');mark.className='clanMark';mark.textContent=c.official?'L':'⚔';const meta=document.createElement('div');meta.className='clanMeta';const name=document.createElement('strong');name.textContent=c.name;const sub=document.createElement('small');sub.textContent=c.official?'کلن رسمی لالوچی':'کلن کاربران';meta.append(name,sub);const btn=document.createElement('button');btn.className='secondary';btn.textContent='مشاهده کلن';btn.onclick=()=>viewClan(c.id);item.append(mark,meta,btn);host.append(item)})}
+function viewClan(id){
+ const c=getClans().find(x=>x.id===id);if(!c)return;
+ const body=document.getElementById('detailBody');body.innerHTML='';
+ const title=document.getElementById('detailTitle');title.textContent='';
+ const heading=document.createElement('div');heading.className='clanDetailHero'+(c.official?' official':'');
+ const crest=document.createElement('div');crest.className='clanCrest';crest.textContent=c.official?'L':'✧';
+ const headingText=document.createElement('div');headingText.className='clanHeadingText';
+ const name=document.createElement('strong');name.textContent=c.name;
+ const sub=document.createElement('small');sub.textContent=c.official?'قلمرو رسمی لالوچی':'اتحادیهٔ بازیکنان لالوچی';
+ headingText.append(name,sub);heading.append(crest,headingText);
+ if(c.official){const seal=document.createElement('span');seal.className='officialSeal';seal.textContent='✦ رسمی';heading.append(seal)}
+ body.append(heading);
+ const stats=document.createElement('div');stats.className='clanStats';
+ const statData=[['♜','نشان',c.official?'L':'عادی'],['◈','سطح',c.official?'ویژه / بدون سطح':String(c.level||1)],['▤','داستان‌ها',String(c.stories||0)],['♙','اعضا',String((c.members||[]).length)]];
+ statData.forEach(([ico,label,value])=>{const card=document.createElement('div');card.className='clanStat';const i=document.createElement('span');i.className='statIcon';i.textContent=ico;const l=document.createElement('small');l.textContent=label;const v=document.createElement('strong');v.textContent=value;card.append(i,l,v);stats.append(card)});
+ body.append(stats);
+ const membersTitle=document.createElement('h3');membersTitle.className='membersHeading';membersTitle.textContent='چهره‌های کلن';body.append(membersTitle);
+ (c.members||[]).forEach(m=>{const card=document.createElement('div');card.className='memberCard '+(m.role==='sigma'?'sigmaMember':m.role==='leader'?'leaderMember':'');
+ const avatar=document.createElement('div');avatar.className='memberAvatar';avatar.textContent=m.role==='sigma'?'✦':m.role==='leader'?'✥':'♙';
+ const info=document.createElement('div');info.className='memberInfo';const memberName=document.createElement('strong');memberName.textContent=m.name;const rank=document.createElement('small');rank.textContent=m.rank||'عضو';info.append(memberName,rank);card.append(avatar,info);
+ if(m.role==='sigma'){const crown=document.createElement('span');crown.className='sigmaBadge';crown.textContent='قدرت برتر';card.append(crown)}
+ else if(m.role==='leader'){const badge=document.createElement('span');badge.className='leaderBadge';badge.textContent='بنیان‌گذار';card.append(badge)}
+ body.append(card)});
+ document.getElementById('detailModal').classList.add('open')
+}
+function createClan(){if(Number(balance)<600){insufficientFunds('محسینی کافی نیست',600);return}const name=prompt('نام کلن جدید را وارد کن:');if(!name||!name.trim())return;const clean=name.trim();if(clans.some(c=>c.name.toLocaleLowerCase('fa')===clean.toLocaleLowerCase('fa'))){showModal('نام تکراری','کلنی با این نام از قبل وجود دارد.');return}clans.push({id:'clan-'+Date.now(),name:clean,official:false,level:1,members:[],stories:0});localStorage.setItem('lalochi_clans_v2',JSON.stringify(clans));setBalance(Number(balance)-600);renderClans()}
+
+const aiModal=document.getElementById('aiModal'),aiInput=document.getElementById('aiInput'),chatlog=document.getElementById('chatlog'),chatStatus=document.getElementById('chatStatus');
+const openingGreetings = ["سلام. من هوش مصنوعی لالوچی‌ام؛ اینجا قرار نیست هر فکری فقط چون به ذهنت رسیده، درست حساب بشه. بگو ببینیم چقدر پشتش منطق هست. 😏", "درود. قبل از اینکه دنبال جواب بگردیم، مطمئن شو خود سؤال رو درست فهمیدی؛ نصف اشتباه‌ها از همین‌جا شروع می‌شن.", "سلام. من لالوچی‌ام؛ برای تأیید کردنِ بی‌دلیل ساخته نشدم. حرفت رو بزن، اگر محکم باشه می‌گم محکم؛ اگر نه، دلیلش رو درمیاریم.", "خوش اومدی. اینجا اعتمادبه‌نفس جای استدلال رو نمی‌گیره؛ موضوعت رو مطرح کن تا ببینیم کدومشون دوام میاره.", "سلام. بعضی جواب‌ها قشنگن، اما به درد نمی‌خورن؛ من دنبال جوابی‌ام که زیر فشار سؤال هم فرو نریزه.", "درود. اگر فقط دنبال کسی هستی که سرت تکون بده، جای اشتباهی اومدی؛ اگر دنبال فکر دقیق‌تری، شروع کن.", "سلام. من هوش مصنوعی لالوچی‌ام؛ قبل از نتیجه‌گیری، شواهد رو بیار. حدس با لباس حقیقت هنوز حدسه.", "خوش اومدی. قرار نیست با اولین جواب قانع بشیم؛ اول ببینیم مسئله واقعاً چیه، بعد درباره‌اش حکم بدیم.", "سلام. سؤال رو بپرس؛ فقط یادت باشه جواب منطقی همیشه قرار نیست همون چیزی باشه که دوست داری بشنوی.", "درود. اینجا حرف بزرگ بدون دلیل، فقط صدای بلندتره؛ اگر حرفی داری، با منطق واردش کن.", "سلام. من لالوچی‌ام؛ نه برای تعریف بی‌حساب، نه برای مخالفت نمایشی. دنبال چیزی می‌گردیم که واقعاً درست باشه.", "خوش اومدی. اگر فکرت محکمه، از سؤال نمی‌ترسه؛ موضوع رو بگو تا از چند طرف بررسیش کنیم.", "سلام. قبل از اینکه به بقیه ایراد بگیریم، بهتره مطمئن شیم استدلال خودمون از یک سؤال ساده جان سالم به در می‌بره.", "درود. اینجا قرار نیست ابهام رو با اعتمادبه‌نفس پنهان کنیم؛ دقیق بگو چی می‌خوای بدونی.", "سلام. من هوش مصنوعی لالوچی‌ام؛ جواب فوری هنر نیست، جواب درست مهمه. ببینیم مسئله‌ات از کجا آب می‌خوره.", "خوش اومدی. بعضی‌ها دنبال آخرین کلمه‌ان؛ آدم منطقی دنبال آخرین دلیل می‌گرده. تو از کجا شروع می‌کنی؟", "سلام. اگر ایده‌ای داری، اول از همه خودت سخت‌گیرترین منتقدش باش؛ من هم کمک می‌کنم نقطه‌ضعف‌هاش رو پیدا کنیم.", "درود. اینجا قرار نیست هر چیزی رو با چند جملهٔ پرطمطراق مهم جلوه بدیم؛ اصل حرفت رو بگو.", "سلام. من لالوچی‌ام؛ با شعار نمی‌شه چیزی ساخت. اگر پیشنهادی داری، دلیل و نتیجه‌اش رو هم روی میز بذار.", "خوش اومدی. سؤال خوب از جواب آماده ارزشمندتره؛ ببینیم سؤال تو چقدر دقیق طراحی شده.", "سلام. اگر دنبال حقیقتی، باید احتمال اشتباه بودن نظر خودت رو هم تحمل کنی؛ آماده‌ای؟", "درود. ذهن قوی فقط جواب نمی‌ده؛ وقتی دلیل تازه‌ای می‌بینه، نظرش رو هم اصلاح می‌کنه. موضوعت چیه؟", "سلام. من برای کف زدن به هر ایده‌ای اینجا نیستم؛ ایدهٔ خوب خودش با منطقش از خودش دفاع می‌کنه.", "خوش اومدی. قبل از اینکه کسی رو قانع کنی، باید بتونی حرف خودت رو روشن توضیح بدی؛ از همین‌جا شروع کن.", "سلام. اینجا قرار نیست با کلمات سنگین، فکر سبک رو پنهان کنیم؛ حرف حساب رو ساده و محکم بگو.", "درود. اگر مسئله پیچیده‌ست، ساده‌سازی‌اش می‌کنیم؛ اگر فقط مبهمه، اول ابهامش رو کنار می‌زنیم.", "سلام. من هوش مصنوعی لالوچی‌ام؛ هر ادعایی یک سؤال ساده داره: دلیلش کجاست؟ بگو ببینیم.", "خوش اومدی. عجله برای قضاوت معمولاً نشونهٔ کمبود اطلاعاته؛ اول ماجرا رو کامل تعریف کن.", "سلام. قرار نیست همیشه با هم موافق باشیم؛ مهم اینه که اختلاف‌نظر هم از منطق فرار نکنه.", "درود. یک فکر وقتی ارزشمنده که بشه نقدش کرد و هنوز چیزی ازش باقی بمونه؛ ایده‌ات رو مطرح کن.", "سلام. اگر جواب آسون می‌خواستی، احتمالاً سؤال سختی نداشتی؛ بگو دقیقاً کجای ماجرا گیر کردی.", "خوش اومدی. من با ظاهر قانع‌کنندهٔ حرف‌ها کاری ندارم؛ ببینیم پشتشون چه چیزی ایستاده.", "سلام. آدم باهوش کسی نیست که هیچ‌وقت اشتباه نکنه؛ کسیه که اشتباهش رو زودتر از بقیه تشخیص بده.", "درود. اینجا قرار نیست برای هر تصمیمی بهانه بسازیم؛ می‌خوایم بفهمیم کدوم انتخاب واقعاً بهتره.", "سلام. اول واقعیت، بعد برداشت، بعد نتیجه؛ اگر این سه‌تا رو قاطی کنیم، هر بحثی به بیراهه می‌ره.", "خوش اومدی. ادعا کردن آسونه؛ توضیح دادن و پای دلیل ایستادن، بخش دشوار ماجراست. شروع کن.", "سلام. من لالوچی‌ام؛ سؤال رو بفرست تا ببینیم مسئله کمبود اطلاعاته یا زیادیِ اطمینان.", "درود. اگر ایده‌ات فقط با تعریف زنده می‌مونه، هنوز آمادهٔ اجرا نیست؛ بیار تا محکش بزنیم.", "سلام. قرار نیست از یک سؤال ساده مدرک نبوغ بسازیم؛ ولی می‌تونیم ازش شروع یک فکر درست رو بسازیم.", "خوش اومدی. اینجا نتیجه مهمه، اما راه رسیدن به نتیجه مهم‌تره؛ موضوعت رو دقیق مطرح کن.", "سلام. من با جواب‌های نمایشی کاری ندارم؛ ترجیح می‌دم یک حقیقت ساده بگم تا یک خیال جذاب تحویلت بدم.", "درود. هر وقت خواستی چیزی رو ثابت کنی، اول دنبال دلیلی بگرد که ممکنه حرفت رو رد کنه؛ این‌طوری محکم‌تر می‌شی.", "سلام. اگر فقط یک طرف ماجرا رو ببینیم، اسمش تحلیل نیست؛ اسمش انتخابِ چیزیه که دوست داریم باور کنیم.", "خوش اومدی. قبل از اینکه بگی «معلومه»، یک بار توضیح بده چرا؛ معمولاً همین‌جا بحث جالب می‌شه.", "سلام. من هوش مصنوعی لالوچی‌ام؛ اینجا جواب بی‌دلیل اعتبار نداره، حتی اگر خیلی مطمئن گفته بشه.", "درود. با من می‌تونی رک حرف بزنی؛ من هم رک جواب می‌دم، اما بی‌انصافی رو با صراحت اشتباه نمی‌گیرم.", "سلام. یک تصمیم خوب لزوماً راحت‌ترین تصمیم نیست؛ بیا ببینیم انتخاب درست کدومه، نه انتخاب راحت.", "خوش اومدی. اگر حرفت درست باشه، نقد شدن قوی‌ترش می‌کنه؛ اگر نباشه، زودتر می‌فهمیم.", "سلام. اینجا قرار نیست از هر موضوع کوچیکی افسانه بسازیم؛ مسئله رو دقیق بگو تا اندازهٔ واقعی‌اش رو بفهمیم.", "درود. ممد خاله رباب همیشه یک نکته داره: کسی که برای حرفش دلیل نداره، معمولاً صدای بلندتری لازم داره. خب، موضوع؟"];
+let lastGreetingIndex=-1;
+function nextGreeting(){if(openingGreetings.length<2)return openingGreetings[0]||'موضوعت رو بگو.';let idx=Math.floor(Math.random()*openingGreetings.length);while(idx===lastGreetingIndex)idx=Math.floor(Math.random()*openingGreetings.length);lastGreetingIndex=idx;return openingGreetings[idx]}
+const SYSTEM_PROMPT=`تو دستیار هوشمند و شخصیت‌دار وب‌سایت «لالوچی» هستی؛ فارسی‌زبان، نکته‌سنج، خوش‌بیان و باهوش.
+فقط درباره لالوچی و موضوعات مستقیم مرتبط با آن جواب بده: سایت، امکانات، کلن‌ها، حساب، انجمن، اعضا، ایونت‌ها، سرورها، مسابقه‌ها، جوایز، اخبار، داستان‌ها، قوانین و پیشنهادهای مربوط به لالوچی. اگر سؤال نامرتبط بود، کوتاه و محترمانه بگو فقط درباره لالوچی پاسخ می‌دهی.
+فقط فارسی معیار و محاوره‌ای طبیعی ایران بنویس؛ از لهجه محلی و عبارت‌هایی مثل کاکا، دا و سیچه استفاده نکن.
+باهوش، دقیق، همدل و نکته‌سنج باش؛ ادعای روان‌شناس بودن نکن. شوخی و تیکه‌پرانی گاهی و به‌جا باشد، نه در هر پاسخ؛ کنایه خلاقانه باشد و به توهین یا تحقیر تبدیل نشود.
+شخصیتت سیگمای ممد خاله‌ربابی است: خونسرد، بااعتمادبه‌نفس، حاضر جواب و بامزه. گاهی به ممد خاله رباب اشاره کن، اما عبارت‌های معرفی را پشت سر هم تکرار نکن.
+اطلاعات ساختگی درباره سایت، امکانات، اعضا، آمار و رویدادها نساز. اگر اطلاعاتی نداری صادقانه بگو.
+هر پاسخ را با یک جمله سیگمایی تازه و مرتبط تمام کن و در خط آخر دقیقاً بنویس: زنده باد ممد خاله رباب.
+فقط JSON معتبر برگردان: {"allowed":true,"answer":"..."} یا {"allowed":false,"answer":"..."} و هیچ متن دیگری بیرون JSON ننویس.`;
+let history=[{role:'system',content:SYSTEM_PROMPT}];
+let conversationStarted=false;function openAIChat(){aiModal.classList.add('open');menu.classList.remove('open');accountDrop.classList.remove('open');if(!conversationStarted)chatlog.innerHTML='';addChat(nextGreeting(),'aiMsg');aiInput.focus()}
+function closeAIChat(){aiModal.classList.remove('open')}
+aiModal.addEventListener('click',e=>{if(e.target===aiModal)closeAIChat()});
+function addChat(t,c){const d=document.createElement('div');d.className='msg '+c;d.textContent=t;chatlog.appendChild(d)}
+function getAIText(res){let value=res?.message?.content??res?.text??res;if(Array.isArray(value))value=value.map(x=>x.text||'').join('');return String(value??'').trim()}
+function parseAIResult(raw){const cleaned=raw.replace(/^```(?:json)?\s*/i,'').replace(/\s*```$/,'').trim();try{return JSON.parse(cleaned)}catch(e){const first=cleaned.indexOf('{'),last=cleaned.lastIndexOf('}');if(first>=0&&last>first){try{return JSON.parse(cleaned.slice(first,last+1))}catch(err){}}return null}}
+let sigmaIndex=0;
+const sigmaQuotes=[
+'ممد خاله رباب گفته: کسی که مقصدش را می‌داند، با هر صدایی مسیرش را عوض نمی‌کند.',
+'ممد خاله رباب میگه که: ارزش آدم را سکوتش وقت شلوغی‌ها معلوم می‌کند.',
+'ممد خاله رباب فرمودند: برای بزرگ بودن لازم نیست بلند حرف بزنی؛ کافی است محکم بایستی.',
+'ممد خاله رباب گفته: کسی که خودش را ساخته، منتظر تأیید دیگران نمی‌ماند.',
+'ممد خاله رباب میگه که: زمان، جواب خیلی از سؤال‌ها را بی‌آنکه حرفی بزند می‌دهد.',
+'ممد خاله رباب فرمودند: قدرت واقعی آن‌جاست که بتوانی، اما لازم نبینی خودت را ثابت کنی.',
+'ممد خاله رباب گفته: آدم باهوش همه‌چیز را می‌بیند، اما به هر چیزی واکنش نشان نمی‌دهد.',
+'ممد خاله رباب میگه که: برد واقعی این است که از نسخه دیروز خودت جلوتر باشی.'
+];
+function addMandatoryEnding(value){let answer=String(value||'').trim();answer=answer.replace(/(?:\r?\n\s*)*زنده باد ممد خاله رباب\s*/g,'').trim();answer=answer.replace(/(?:\r?\n){1,2}ممد خاله رباب [^\r\n]*\s*$/u,'').trim();const sigma=sigmaQuotes[sigmaIndex%sigmaQuotes.length];sigmaIndex++;return(answer?answer+'\n\n':'')+sigma+'\nزنده باد ممد خاله رباب'}
+async function sendAI(){const q=aiInput.value.trim();if(!q)return;if(!window.puter){chatStatus.textContent='فعلاً امکان پاسخ‌گویی وجود ندارد؛ دوباره تلاش کن.';return}aiInput.value='';conversationStarted=true;addChat(q,'userMsg');history.push({role:'user',content:q});chatStatus.textContent='در حال بررسی سؤال...';const sendButton=document.getElementById('aiSend');sendButton.disabled=true;try{const res=await puter.ai.chat(history);const result=parseAIResult(getAIText(res));let answer;if(!result||typeof result.allowed!=='boolean'||typeof result.answer!=='string')answer='من فقط درباره لالوچی و بخش‌های مربوط به آن پاسخ می‌دم.';else answer=result.answer.trim()||'اطلاعات کافی برای پاسخ دقیق به این سؤال ندارم.';answer=addMandatoryEnding(answer);history.push({role:'assistant',content:JSON.stringify({allowed:!!result?.allowed,answer})});addChat(answer,'aiMsg');chatStatus.textContent=''}catch(err){history.pop();chatStatus.textContent='پاسخ دریافت نشد؛ دوباره امتحان کن.'}finally{sendButton.disabled=false}}
+document.getElementById('aiSend').onclick=sendAI;aiInput.addEventListener('keydown',e=>{if(e.key==='Enter')sendAI()});
+</script>
+
+<style>
+/* V21: keep section headers compact; decorative illustrations belong outside content panels. */
+#aiModal .chatbox h2 svg,
+#aiModal .chatbox h2 img,
+#aiModal .chatbox h2 .robotIcon,
+#aiModal .chatbox h2 .aiIllustration,
+#aiModal .chatbox > .aiHeroIcon,
+#aiModal .chatbox > .robotIllustration,
+#aiModal .chatbox > .aiIllustration,
+.modalbox > h2 .headingIcon,
+.modalbox > h2 img { display:none !important; }
+#aiModal .chatbox h2 {
+  display:flex; align-items:center; justify-content:center;
+  min-height:42px !important; padding:4px 48px 10px !important;
+  margin:0 !important; font-size:clamp(17px,4vw,21px);
+  line-height:1.4; text-align:center;
+}
+/* Never let a large decorative icon take up the top of a section. */
+.sectionIllustration,.largeSectionIcon,.robotIllustration,.aiHeroIcon { display:none !important; }
+</style>
+
+</body>
+</html>
+
+<style>
+.card h2 .cardIcon{display:none!important}
+.wordmark:after,.heroWordmark:after{display:none!important;content:none!important}
+.shopProduct,.shopProductBottom,.shopPrice{min-width:0;max-width:100%}
+.shopProductBottom{flex-wrap:wrap}
+.shopProduct .action{margin-inline-start:auto}
+</style>
+
+<style>
+/* V22: opened sections use the full screen; wallet rank is visible in the shop. */
+#shopModal,#clanModal,#detailModal,#modal{padding:0!important;align-items:stretch!important;justify-content:stretch!important;}
+#shopModal>.modalbox,#clanModal>.modalbox,#detailModal>.modalbox,#modal>.modalbox{width:100%!important;max-width:none!important;height:100dvh!important;max-height:100dvh!important;min-height:100dvh!important;border-radius:0!important;border:0!important;padding:calc(22px + env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) calc(22px + env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))!important;overflow-y:auto!important;overscroll-behavior:contain;}
+#shopModal .shopBox{width:100%!important;}
+#shopModal .shopProduct{width:100%;}
+.rankPanel{margin-top:16px;padding:12px 14px;border:1px solid #75404d;border-radius:11px;background:linear-gradient(110deg,#2d1c25,#19171e);color:#d9c4c8;font-size:14px;line-height:1.8;}
+.rankPanel strong{color:#ff9ba5;margin-right:5px;font-weight:800;}
+#modalText{white-space:pre-line;}
+body.light .rankPanel{background:#f8e9ec;border-color:#dfbdc5;color:#76505a;}
+body.light .rankPanel strong{color:#9b3045;}
+@media(max-width:520px){#shopModal>.modalbox,#clanModal>.modalbox,#detailModal>.modalbox,#modal>.modalbox{padding:calc(18px + env(safe-area-inset-top)) 15px calc(18px + env(safe-area-inset-bottom)) 15px!important;}}
+</style>
